@@ -1,0 +1,1442 @@
+/* ==========================================================
+   VPNEXUES - MAIN STYLESHEET
+   ----------------------------------------------------------
+   How this file is organized:
+   1. CSS variables (colors, sizes, reusable values)
+   2. Base/reset styles
+   3. Reusable components (container, buttons, section titles)
+   4. Header / navigation (sticky)
+   5. Hero section
+   6. Products grid/cards
+   7. Why Choose Us section
+   8. Inquiry form section
+   9. Footer
+   10. Responsive media queries (tablet/phone)
+   ========================================================== */
+
+/* 1) CSS VARIABLES
+   ----------------------------------------------------------
+   Variables let you define colors/sizes once and reuse them.
+   To change the whole palette, edit these values only. */
+:root {
+  /* Brand palette (organic / earthy) */
+  --deep-green: #1f4d2b;      /* main dark green: header text, footer, strong accents */
+  --leaf-green: #5f8f5b;      /* fresh green: highlights, icons, secondary accents */
+  --leaf-green-dark: #3f7a4a; /* darker leaf green: buttons/hover states */
+  --warm-cream: #fbf7f0;      /* warm background: hero/soft sections */
+  --cream-light: #fffdf9;     /* lighter cream for cards/surfaces */
+  --soft-orange: #e89b5a;     /* accent color: small highlights, details, hover touches */
+
+  /* Neutral/supporting colors */
+  --text-dark: #223126;
+  --text-muted: #5a675d;
+  --white: #ffffff;
+  --border-color: #dce6da;
+  --border-light: #e9eee6;
+
+  /* Feedback colors (used for form messages) */
+  --success: #3f7a4a;
+  --error: #c85a4a;
+
+  /* Layout / UI tokens */
+  --max-width: 1120px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 10px 28px rgba(31, 77, 43, 0.08);
+  --shadow-hover: 0 16px 36px rgba(31, 77, 43, 0.14);
+  --transition: 0.25s ease;
+}
+
+/* 2) BASE / RESET STYLES
+   ----------------------------------------------------------
+   These rules make browsers behave more consistently. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding/border are included in width calculations */
+}
+
+html {
+  scroll-behavior: smooth; /* smooth jump when clicking nav links */
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* clean system font (no external font) */
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--white);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+p, h1, h2, h3, h4 {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  color: var(--deep-green);
+}
+
+h1 {
+  /* clamp() makes text scale smoothly between phone and laptop sizes */
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  margin-bottom: 0.8rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.55rem;
+}
+
+/* 3) REUSABLE COMPONENTS
+   ---------------------------------------------------------- */
+.container {
+  /* Centers content and limits line length for readability */
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 5.5rem 0;
+}
+
+.section-soft {
+  background-color: var(--warm-cream);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--leaf-green-dark);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+
+/* Small orange accent line under section labels */
+.eyebrow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42px;
+  height: 3px;
+  background-color: var(--soft-orange);
+  border-radius: 2px;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 2.75rem;
+}
+
+.section-intro {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 680px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.6rem;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+              border-color var(--transition), transform var(--transition),
+              box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--deep-green);
+  color: var(--white);
+  border-color: var(--deep-green);
+}
+
+.btn-primary:hover {
+  background-color: #183d22;
+  border-color: #183d22;
+  box-shadow: 0 8px 18px rgba(31, 77, 43, 0.18);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--deep-green);
+  border-color: var(--deep-green);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(232, 155, 90, 0.1); /* soft orange tint */
+  border-color: var(--soft-orange);
+  color: #8a4f1f;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* 4) HEADER / NAVIGATION
+   ----------------------------------------------------------
+   position: sticky keeps the header visible at the top while scrolling. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 253, 249, 0.96);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(6px);
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 78px;
+  padding: 0.8rem 0;
+  position: relative; /* anchor for the mobile dropdown menu */
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--deep-green);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--deep-green), var(--leaf-green));
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(31, 77, 43, 0.2);
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.96rem;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--deep-green);
+  border-bottom-color: var(--soft-orange); /* orange accent on hover */
+}
+
+.nav-link-button {
+  padding: 0.75rem 1.2rem;
+  background-color: #eef5ea;
+  color: var(--deep-green);
+  border: 1px solid #d8e6d4;
+  border-radius: 6px;
+  font-weight: 600;
+  border-bottom: 1px solid #d8e6d4; /* override nav-link border style */
+}
+
+.nav-link-button:hover {
+  background-color: var(--deep-green);
+  color: var(--white);
+  border-color: var(--deep-green);
+}
+
+/* Hamburger button (shown only on small screens) */
+.menu-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-color);
+  background: var(--white);
+  border-radius: 8px;
+  padding: 11px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--deep-green);
+  border-radius: 2px;
+}
+
+/* 5) HERO SECTION
+   ----------------------------------------------------------
+   The hero is the first impression: big headline + clear actions. */
+.hero {
+  padding: 5.5rem 0 5rem;
+  background: linear-gradient(180deg, var(--warm-cream) 0%, #fffaf3 55%, var(--white) 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3rem;
+  align-items: center;
+  min-height: 520px; /* gives the hero a large, open feel on desktop */
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-text {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ddd6c8;
+}
+
+.highlight {
+  min-width: 120px;
+}
+
+.highlight-number {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--deep-green);
+  margin-bottom: 0.2rem;
+}
+
+.highlight-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Hero visual placeholder (pure CSS, no image files) */
+.hero-visual {
+  width: 100%;
+}
+
+.visual-card {
+  background-color: var(--cream-light);
+  border: 1px solid #e6dcc8;
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.visual-tag {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  background-color: #f3efe3;
+  color: var(--deep-green);
+  border: 1px solid #e5dcc5;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 1.75rem;
+}
+
+.visual-shapes {
+  position: relative;
+  min-height: 240px;
+}
+
+.shape {
+  position: absolute;
+}
+
+.shape-leaf {
+  width: 210px;
+  height: 210px;
+  background: linear-gradient(145deg, #9bc78f 0%, var(--leaf-green) 100%);
+  border-radius: 72% 28% 62% 38% / 52% 42% 58% 48%;
+  top: 10px;
+  left: 5px;
+  transform: rotate(-14deg);
+}
+
+.shape-circle {
+  width: 150px;
+  height: 150px;
+  background-color: #f6e3c9; /* warm peach/cream tone */
+  border: 2px solid rgba(232, 155, 90, 0.35); /* soft orange accent */
+  border-radius: 50%;
+  right: 15px;
+  top: 25px;
+}
+
+.shape-box {
+  left: 55px;
+  bottom: 0;
+  width: min(300px, 86%);
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--soft-orange); /* orange accent detail */
+  padding: 1.3rem 1.4rem;
+  box-shadow: 0 10px 22px rgba(31, 77, 43, 0.09);
+  border-radius: 10px;
+}
+
+.shape-box span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.shape-box strong {
+  font-size: 1.3rem;
+  color: var(--deep-green);
+  line-height: 1.3;
+}
+
+.visual-note {
+  margin-top: 1.5rem;
+  font-size: 0.84rem;
+  color: #6f7a70;
+  border-top: 1px dashed #d9d2bf;
+  padding-top: 1rem;
+}
+
+/* Hero SVG scene + animations
+   ----------------------------------------------------------
+   The SVG is inline in HTML, so we can style/animate its parts with CSS.
+   We animate only "transform" and "opacity" for smooth performance (good for phones). */
+.hero-visual {
+  width: 100%;
+}
+
+.hero-scene {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 760px;
+  margin-inline: auto;
+  border-radius: 28px;
+  overflow: hidden;
+  filter: drop-shadow(0 14px 24px rgba(31, 77, 43, 0.1));
+}
+
+/* Fade-in + slide-up for hero text on page load.
+   --delay is set inline in HTML so each element can start slightly later (stagger). */
+.hero-animate {
+  opacity: 0;
+  animation: fade-slide-up 0.8s ease forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sun: rotate the whole sun group slowly around the sun's center point.
+   transform-box: fill-box + transform-origin: center makes the pivot the group's center. */
+.sun-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sun-rotate 30s linear infinite;
+}
+
+@keyframes sun-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Sun glow: gentle pulsing scale/opacity to feel warm */
+.sun-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sun-glow 4.5s ease-in-out infinite;
+}
+
+@keyframes sun-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.30;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.55;
+  }
+}
+
+/* Hills: gentle sideways sway. The front hill moves a bit differently for depth. */
+.hill-back {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: hill-sway 9s ease-in-out infinite;
+}
+
+.hill-front {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: hill-sway 7s ease-in-out infinite reverse;
+}
+
+@keyframes hill-sway {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50%      { transform: translateX(10px) translateY(2px); }
+}
+
+/* Produce: floating up/down. Different durations/delays make each item feel natural. */
+.produce {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.float-1 {
+  animation: float-y 4.6s ease-in-out infinite;
+}
+
+.float-2 {
+  animation: float-y 5.4s ease-in-out infinite 0.5s;
+}
+
+.float-3 {
+  animation: float-y 4.9s ease-in-out infinite 1s;
+}
+
+.float-4 {
+  animation: float-y 6s ease-in-out infinite 0.2s;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* "Request a Quote" button: soft pulse using box-shadow (no layout movement) */
+.btn-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes soft-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(232, 155, 90, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(232, 155, 90, 0);
+  }
+}
+
+/* Accessibility: respect users who prefer reduced motion.
+   This turns off animations/transitions for the animated elements. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-animate,
+  .sun-group,
+  .sun-glow,
+  .hill-back,
+  .hill-front,
+  .float-1,
+  .float-2,
+  .float-3,
+  .float-4,
+  .btn-pulse,
+  .farmer-character.is-success,
+  .submit-btn.is-loading .btn-spinner {
+    animation: none !important;
+  }
+
+  .hero-animate,
+  .pupil,
+  .pupil-shine,
+  .success-badge,
+  .character-eyebrows .eyebrow,
+  .submit-btn,
+  .btn {
+    transition: none !important;
+  }
+
+  .hero-animate {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* 6) PRODUCTS SECTION
+   ----------------------------------------------------------
+   CSS Grid creates the card columns. On smaller screens we
+   switch to one column in the media queries below. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.9rem;
+  box-shadow: 0 2px 6px rgba(31, 77, 43, 0.03);
+  transition: transform var(--transition), box-shadow var(--transition),
+              border-color var(--transition);
+}
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative top accent that appears more strongly on hover */
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--leaf-green), var(--soft-orange));
+  opacity: 0.35;
+  transition: opacity var(--transition);
+}
+
+/* Hover effect for product cards */
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: #bfd2bf;
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  background-color: #eef6ea;
+  border: 1px solid #dbe8d7;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.35rem;
+}
+
+/* Simple CSS-only icons (no image files, no emojis) */
+.icon-leaf {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #7fb06f, var(--leaf-green-dark));
+  border-radius: 75% 10% 75% 10%;
+  transform: rotate(-35deg);
+  display: inline-block;
+}
+
+.icon-leaf-alt {
+  background: linear-gradient(135deg, #9cc07a, #6a9a5f);
+  border-radius: 10% 75% 10% 75%;
+  transform: rotate(35deg);
+}
+
+.icon-box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--leaf-green-dark);
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+}
+
+.icon-box::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  right: -2px;
+  height: 2px;
+  background-color: var(--leaf-green-dark);
+  transform: translateY(-50%);
+}
+
+.icon-box::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 2px;
+  background-color: var(--leaf-green-dark);
+  transform: translateX(-50%);
+}
+
+.product-card p {
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.card-list {
+  margin: 0;
+  padding: 0;
+}
+
+.card-list li {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.card-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--soft-orange); /* orange accent bullets */
+}
+
+/* Audience strip below product cards */
+.audience-strip {
+  margin-top: 2.25rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--warm-cream);
+  border: 1px solid #eadfca;
+  border-left: 5px solid var(--soft-orange);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.5rem;
+}
+
+.audience-label {
+  font-weight: 700;
+  color: var(--deep-green);
+  font-size: 0.96rem;
+}
+
+.audience-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+}
+
+.audience-list li {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.audience-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  background-color: var(--leaf-green);
+  border-radius: 50%;
+}
+
+/* 7) WHY CHOOSE US
+   ---------------------------------------------------------- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.feature {
+  padding: 1.6rem 0 0.5rem;
+  border-top: 3px solid #cfe0c9;
+  transition: transform var(--transition);
+}
+
+.feature:hover {
+  transform: translateY(-3px);
+}
+
+.feature-number {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--soft-orange);
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.feature p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+/* 8) B2B INQUIRY / CONTACT FORM
+   ---------------------------------------------------------- */
+#inquiry {
+  /* Prevents the sticky header from covering the section title when jumping to #inquiry */
+  scroll-margin-top: 96px;
+}
+
+.inquiry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2.75rem;
+  align-items: stretch; /* makes left column as tall as the form so sticky can travel */
+}
+
+.inquiry-copy {
+  /* contains heading/intro + sticky character card */
+}
+
+.inquiry-form-wrap {
+  align-self: start;
+}
+
+/* Contact details row below the inquiry section */
+.inquiry-contact-row {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-card {
+  background-color: #fbfdf9;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem 1rem;
+}
+
+.contact-card h3 {
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--deep-green);
+  margin-bottom: 0.35rem;
+}
+
+.contact-card p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.contact-card a {
+  color: var(--leaf-green-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-muted {
+  color: #7a867c;
+  font-size: 0.88em;
+}
+
+.inquiry-form-wrap {
+  background-color: var(--cream-light);
+  border: 1px solid #e5dccb;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.45rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.88rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-dark);
+  background-color: var(--white);
+  border: 1px solid #ccd8c9;
+  border-radius: 8px;
+  min-height: 48px;
+  transition: border-color var(--transition), box-shadow var(--transition),
+              background-color var(--transition);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #8a958c;
+}
+
+/* Focus state makes keyboard navigation visible and clear */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--leaf-green);
+  box-shadow: 0 0 0 4px rgba(95, 143, 91, 0.12);
+}
+
+.form-group input.input-error,
+.form-group select.input-error,
+.form-group textarea.input-error {
+  border-color: #ddb2ab;
+  background-color: #fffaf9;
+}
+
+.form-note {
+  font-size: 0.84rem;
+  color: #6e7a70;
+  margin-bottom: 1rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid rgba(232, 155, 90, 0.55); /* soft orange accent */
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin-top: 1rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.form-status.success {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.form-status.error {
+  color: var(--error);
+}
+
+/* Character + animated inquiry form */
+.character-card {
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.25rem 0.85rem;
+  background: linear-gradient(180deg, #f7fbf4 0%, var(--warm-cream) 100%);
+  border: 1px solid #dfe8da;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 340px;
+  position: sticky;
+  top: 92px; /* sits just below the sticky header */
+  z-index: 1; /* low z-index so it never covers form fields */
+}
+
+.farmer-character {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+.character-caption {
+  margin-top: 0.25rem; /* reduced gap between face and caption */
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  min-height: 1.4em;
+}
+
+/* Character states */
+.character-eyebrows .eyebrow {
+  transition: transform 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Worried expression */
+.farmer-character.is-worried .eyebrow-left {
+  transform: translateY(-2px) rotate(12deg);
+}
+.farmer-character.is-worried .eyebrow-right {
+  transform: translateY(-2px) rotate(-12deg);
+}
+
+/* Happy expression (slight eyebrow lift) */
+.farmer-character.is-happy .eyebrow-left,
+.farmer-character.is-happy .eyebrow-right {
+  transform: translateY(-1px);
+}
+
+/* Jump on success */
+.farmer-character.is-success {
+  animation: character-jump 0.7s ease;
+}
+
+@keyframes character-jump {
+  0%   { transform: translateY(0) scale(1); }
+  25%  { transform: translateY(-16px) scale(1.02); }
+  45%  { transform: translateY(0) scale(0.98); }
+  65%  { transform: translateY(-8px) scale(1.01); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Success check badge */
+.success-badge {
+  opacity: 0;
+  transform: scale(0.5);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.success-badge.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Eye pupils: smooth movement */
+.pupil,
+.pupil-shine {
+  transition: transform 0.12s ease-out;
+}
+
+/* Form field errors */
+.req {
+  color: #c85a4a;
+}
+
+.field-error {
+  min-height: 1.2em;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--error);
+  line-height: 1.4;
+}
+
+.field-error:empty {
+  margin-top: 0.2rem;
+}
+
+/* Submit button loading state */
+.submit-btn {
+  position: relative;
+  gap: 0.75rem;
+}
+
+.btn-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+}
+
+.submit-btn.is-loading .btn-spinner {
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+.submit-btn.is-loading {
+  opacity: 0.9;
+  cursor: wait;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.submit-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 18px rgba(31, 77, 43, 0.18);
+}
+
+/* Success panel (replaces the form after successful submit) */
+.form-success-panel {
+  display: none;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: #f3f9f4;
+  border: 1px solid #cfe3d2;
+  border-radius: 14px;
+  min-height: 260px;
+}
+
+.form-success-panel.is-visible {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.success-panel-icon {
+  margin-bottom: 0.5rem;
+}
+
+.form-success-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--deep-green);
+  margin-bottom: 0.15rem;
+}
+
+.form-success-text {
+  color: var(--text-dark);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.form-success-subtext {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin: 0.25rem 0 0;
+}
+
+.inquiry-form.is-hidden {
+  display: none;
+}
+
+/* 9) FOOTER
+   ---------------------------------------------------------- */
+.site-footer {
+  background-color: #172a1c; /* deep earthy green-black */
+  color: #d7e4d9;
+  padding: 4rem 0 1.5rem;
+}
+
+.footer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.5fr) minmax(0, 0.7fr);
+  gap: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.85rem;
+}
+
+.footer-text {
+  color: #bfd0c2;
+  max-width: 350px;
+  line-height: 1.75;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+  color: var(--white);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+  padding-bottom: 0.7rem;
+}
+
+/* Small orange underline on footer headings */
+.footer-links h3::after,
+.footer-contact h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background-color: var(--soft-orange);
+}
+
+.footer-links ul {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.footer-links a,
+.footer-contact a {
+  color: #bfd0c2;
+  text-decoration: none;
+  transition: color var(--transition), padding-left var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  padding-left: 3px;
+}
+
+.footer-contact a:hover {
+  color: var(--white);
+}
+
+.footer-contact p {
+  color: #bfd0c2;
+  margin-bottom: 0.7rem;
+  line-height: 1.7;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.4rem;
+  font-size: 0.88rem;
+  color: #a9baa9;
+}
+
+.footer-small {
+  color: #a9baa9;
+}
+
+/* 10) RESPONSIVE STYLES
+   ----------------------------------------------------------
+   Media queries adjust layout for tablets and phones.
+   The design is "desktop-first" here with breakpoints that
+   simplify the layout as the screen gets smaller. */
+
+/* Tablets / small laptops */
+@media (max-width: 980px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 2.25rem;
+  }
+
+  .hero-visual {
+    max-width: 640px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+  }
+
+  .inquiry-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .inquiry-contact-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1; /* brand takes full width on tablet */
+  }
+}
+
+/* Stacked layout (tablet/phone): keep card above form and not sticky */
+@media (max-width: 980px) {
+  .character-card {
+    position: static;
+    top: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .inquiry-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .hero {
+    padding: 3.5rem 0 3.5rem;
+  }
+
+  /* Show hamburger button on mobile */
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Hide nav by default on mobile; .is-open class (toggled by JS) shows it */
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: 0;
+    right: 0;
+    background-color: var(--cream-light);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.8rem 0.5rem;
+  }
+
+  .nav-link-button {
+    text-align: center;
+    margin-top: 0.6rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr; /* stack form fields */
+    gap: 0;
+  }
+
+  .inquiry-form-wrap {
+    padding: 1.25rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .footer-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .visual-card {
+    padding: 1.25rem;
+    min-height: 320px;
+  }
+
+  .shape-leaf {
+    width: 150px;
+    height: 150px;
+  }
+
+  .shape-circle {
+    width: 110px;
+    height: 110px;
+    right: 5px;
+  }
+
+  .shape-box {
+    left: 10px;
+    width: calc(100% - 20px);
+  }
+
+  .audience-strip {
+    padding: 1rem;
+  }
+}

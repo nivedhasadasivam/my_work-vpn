@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VPNexues imports and exports fresh organic fruits and vegetables for retail, wholesale, B2B, and export customers worldwide.">
+  <title>VPNexues | Organic Fruits & Vegetables Import Export</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="#home" aria-label="VPNexues home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-name">VPNexues</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation menu">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#products">Products</a></li>
+          <li><a class="nav-link" href="#why-choose-us">Why Choose Us</a></li>
+          <li><a class="nav-link" href="#inquiry">B2B Inquiry</a></li>
+          <li><a class="nav-link nav-link-button" href="#inquiry">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow hero-animate" style="--delay: 0s;">Fresh. Organic. Global.</p>
+          <h1 class="hero-animate" style="--delay: 0.12s;">Organic Fruits &amp; Vegetables, Delivered Across Borders</h1>
+          <p class="hero-text hero-animate" style="--delay: 0.24s;">
+            VPNexues imports and exports premium organic produce for retail shoppers,
+            wholesale buyers, and B2B partners worldwide. We connect trusted farms
+            with markets that value quality, freshness, and reliability.
+          </p>
+          <div class="hero-actions hero-animate" style="--delay: 0.36s;">
+            <a class="btn btn-primary btn-pulse" href="#inquiry">Request a Quote</a>
+            <a class="btn btn-secondary" href="#products">Explore Products</a>
+          </div>
+          <div class="hero-highlights hero-animate" style="--delay: 0.48s;">
+            <div class="highlight">
+              <span class="highlight-number">100%</span>
+              <span class="highlight-label">Organic Focus</span>
+            </div>
+            <div class="highlight">
+              <span class="highlight-number">B2B</span>
+              <span class="highlight-label">Wholesale &amp; Export</span>
+            </div>
+            <div class="highlight">
+              <span class="highlight-number">Global</span>
+              <span class="highlight-label">Supply Network</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <!--
+            Inline SVG scene (hand-drawn with basic shapes).
+            viewBox="0 0 800 500" sets the internal coordinate system.
+            The SVG scales to fit its container while keeping proportions.
+          -->
+          <svg class="hero-scene" viewBox="0 0 800 530" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated farm scene showing the sun, hills, and organic fruits and vegetables">
+            <defs>
+              <!-- Soft glow filter for the sun -->
+              <filter id="sunGlowFilter" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <!-- Gentle gradient for the sky -->
+              <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF8E8" />
+                <stop offset="100%" stop-color="#F6F1E3" />
+              </linearGradient>
+            </defs>
+
+            <!-- Sky background -->
+            <rect x="0" y="0" width="800" height="530" rx="28" fill="url(#skyGradient)" />
+            <rect x="0" y="0" width="800" height="530" rx="28" fill="none" stroke="#E6DCC8" />
+
+            <!-- Decorative clouds (simple shapes, no animation needed) -->
+            <g fill="#FFFFFF" opacity="0.75">
+              <ellipse cx="140" cy="95" rx="58" ry="22" />
+              <ellipse cx="185" cy="88" rx="38" ry="18" />
+              <ellipse cx="105" cy="100" rx="30" ry="14" />
+              <ellipse cx="430" cy="70" rx="50" ry="20" />
+              <ellipse cx="470" cy="66" rx="32" ry="15" />
+            </g>
+
+            <!-- Sun group: rotates slowly around the sun center (640,120) -->
+            <g class="sun-group">
+              <!-- Outer glow -->
+              <circle class="sun-glow" cx="640" cy="120" r="72" fill="#F6D27A" opacity="0.35" filter="url(#sunGlowFilter)" />
+              <!-- Sun rays -->
+              <g class="sun-rays" stroke="#F2C45E" stroke-width="5" stroke-linecap="round">
+                <line x1="640" y1="28" x2="640" y2="52" />
+                <line x1="640" y1="188" x2="640" y2="212" />
+                <line x1="548" y1="120" x2="572" y2="120" />
+                <line x1="708" y1="120" x2="732" y2="120" />
+                <line x1="575" y1="55" x2="592" y2="72" />
+                <line x1="688" y1="168" x2="705" y2="185" />
+                <line x1="705" y1="55" x2="688" y2="72" />
+                <line x1="592" y1="168" x2="575" y2="185" />
+              </g>
+              <!-- Sun core -->
+              <circle cx="640" cy="120" r="46" fill="#F4C76D" />
+              <circle cx="640" cy="120" r="38" fill="#F8D98A" opacity="0.7" />
+            </g>
+
+            <!-- Rolling hills (two layers for depth) -->
+            <g class="hill hill-back">
+              <path d="M0 320 C120 250 240 245 360 300 C480 355 610 330 800 260 L800 500 L0 500 Z" fill="#A9CCA0" />
+            </g>
+            <g class="hill hill-front">
+              <path d="M0 385 C130 330 250 345 390 375 C540 410 660 340 800 355 L800 500 L0 500 Z" fill="#6F9F67" />
+            </g>
+
+            <!-- Soil/ground area where produce sits -->
+            <ellipse cx="400" cy="438" rx="330" ry="52" fill="#DCCFAF" />
+            <ellipse cx="400" cy="428" rx="290" ry="30" fill="#E7DCC2" opacity="0.7" />
+
+            <!-- Small plant sprouts in the background -->
+            <g stroke="#6A9A5F" stroke-width="4" stroke-linecap="round" fill="none">
+              <path d="M95 410 C95 390 95 380 95 365" />
+              <path d="M95 385 C82 378 75 370 72 360" />
+              <path d="M95 385 C108 378 115 370 118 360" />
+              <path d="M700 405 C700 388 700 378 700 365" />
+              <path d="M700 382 C688 375 682 368 680 358" />
+              <path d="M700 382 C712 375 718 368 720 358" />
+            </g>
+
+            <!-- CARROT (floating group 1) -->
+            <g class="produce float-1">
+              <!-- Leaves -->
+              <path d="M165 320 C150 300 140 295 132 280" stroke="#6FA35D" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M165 320 C165 295 168 285 170 268" stroke="#7FB06F" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M165 320 C182 300 192 296 202 282" stroke="#5F8F5B" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="145" cy="292" rx="10" ry="18" fill="#7FB06F" transform="rotate(-25 145 292)" />
+              <ellipse cx="170" cy="286" rx="10" ry="20" fill="#6FA35D" />
+              <ellipse cx="192" cy="294" rx="10" ry="18" fill="#7FB06F" transform="rotate(25 192 294)" />
+              <!-- Carrot body -->
+              <path d="M165 320 C190 325 198 355 182 415 C176 435 154 435 148 415 C132 355 140 325 165 320 Z" fill="#F28C52"/>
+              <!-- Carrot texture lines -->
+              <path d="M150 350 L175 355" stroke="#E07A40" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M148 372 L178 378" stroke="#E07A40" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M150 394 L173 399" stroke="#E07A40" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- TOMATO (floating group 2) -->
+            <g class="produce float-2">
+              <!-- Stem/calyx -->
+              <path d="M300 332 L300 350" stroke="#6A8E52" stroke-width="5" stroke-linecap="round"/>
+              <path d="M300 348 L282 338 L292 356 L276 362 L300 366 L324 362 L308 356 L318 338 Z" fill="#5F8F5B"/>
+              <!-- Tomato body -->
+              <circle cx="300" cy="392" r="42" fill="#E86A5A" />
+              <circle cx="288" cy="380" r="12" fill="#F28A7D" opacity="0.7" />
+              <!-- Small highlight -->
+              <ellipse cx="315" cy="405" rx="6" ry="10" fill="#D95A4A" opacity="0.35" />
+            </g>
+
+            <!-- APPLE (floating group 3) -->
+            <g class="produce float-3">
+              <!-- Stem -->
+              <path d="M470 366 C470 350 474 340 482 332" stroke="#7A5A3A" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Leaf -->
+              <path d="M474 346 C486 334 506 334 514 344 C502 350 488 352 474 346 Z" fill="#7FB06F"/>
+              <path d="M478 345 C492 342 503 342 510 344" stroke="#6A9A5F" stroke-width="1.4" fill="none"/>
+              <!-- Apple body (one smooth shape with a top dip) -->
+              <path d="M454 366
+                       C460 374 465 376 470 376
+                       C475 376 480 374 486 366
+                       C503 368 516 384 516 404
+                       C516 432 495 448 470 448
+                       C445 448 424 432 424 404
+                       C424 384 437 368 454 366 Z"
+                    fill="#E0665C"/>
+              <!-- Soft inner shade for depth -->
+              <path d="M470 380 C492 382 504 396 504 412 C504 430 488 440 470 440 C452 440 436 430 436 412 C436 396 448 382 470 380 Z"
+                    fill="#D95A52" opacity="0.35"/>
+              <!-- Highlight -->
+              <ellipse cx="448" cy="398" rx="8" ry="13" fill="#F4A9A2" opacity="0.75" transform="rotate(8 448 398)" />
+            </g>
+
+            <!-- LEAFY GREENS (floating group 4) -->
+            <g class="produce float-4">
+              <!-- Stems -->
+              <path d="M610 430 C605 400 600 385 590 365" stroke="#6A9A5F" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M620 430 C620 398 622 380 625 360" stroke="#5F8F5B" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M632 430 C638 402 645 388 655 368" stroke="#6A9A5F" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Leaves -->
+              <ellipse cx="582" cy="360" rx="22" ry="38" fill="#7FB06F" transform="rotate(-18 582 360)" />
+              <ellipse cx="620" cy="348" rx="24" ry="42" fill="#66A05E" />
+              <ellipse cx="658" cy="362" rx="22" ry="38" fill="#7FB06F" transform="rotate(18 658 362)" />
+              <ellipse cx="600" cy="392" rx="20" ry="32" fill="#5F8F5B" transform="rotate(-10 600 392)" />
+              <ellipse cx="645" cy="394" rx="20" ry="32" fill="#6FA35D" transform="rotate(10 645 394)" />
+              <!-- Leaf veins -->
+              <path d="M582 385 L582 340" stroke="#A7D09A" stroke-width="1.5" />
+              <path d="M620 388 L620 315" stroke="#A7D09A" stroke-width="1.5" />
+              <path d="M658 386 L658 342" stroke="#A7D09A" stroke-width="1.5" />
+            </g>
+
+            <!-- Small decorative sparkles/dots for freshness -->
+            <g fill="#E89B5A" opacity="0.75">
+              <circle cx="250" cy="250" r="4" />
+              <circle cx="540" cy="280" r="3" />
+              <circle cx="740" cy="240" r="4" />
+              <circle cx="90" cy="270" r="3" />
+            </g>
+
+            <!-- Ground label banner (placed lower to give the produce/plate breathing room) -->
+            <g>
+              <rect x="255" y="476" width="290" height="38" rx="19" fill="#FFFFFF" opacity="0.9" stroke="#DCE6DA" />
+              <text x="400" y="501" text-anchor="middle" font-family="Segoe UI, Tahoma, Geneva, Verdana, sans-serif" font-size="16" font-weight="700" fill="#1F4D2B">Fresh from Farm to World</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTS SECTION ==================== -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Our Products</p>
+          <h2>Fresh Organic Produce for Every Market</h2>
+          <p class="section-intro">
+            We supply a carefully selected range of organic fruits and vegetables.
+            Product availability and packaging can be tailored for retail, wholesale,
+            and export requirements.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <article class="card product-card">
+            <div class="card-icon" aria-hidden="true">
+              <span class="icon-leaf"></span>
+            </div>
+            <h3>Organic Fruits</h3>
+            <p>
+              A selection of seasonal and year-round fruits sourced from trusted growers.
+              Ideal for supermarkets, distributors, and food businesses.
+            </p>
+            <ul class="card-list">
+              <li>Seasonal fresh fruits</li>
+              <li>Export-ready quality</li>
+              <li>Custom packaging options</li>
+            </ul>
+          </article>
+
+          <article class="card product-card">
+            <div class="card-icon" aria-hidden="true">
+              <span class="icon-leaf icon-leaf-alt"></span>
+            </div>
+            <h3>Organic Vegetables</h3>
+            <p>
+              Farm-fresh vegetables grown with care and handled to maintain quality.
+              Suitable for retail shelves and bulk wholesale supply.
+            </p>
+            <ul class="card-list">
+              <li>Leafy and root vegetables</li>
+              <li>Consistent supply planning</li>
+              <li>Quality-checked handling</li>
+            </ul>
+          </article>
+
+          <article class="card product-card">
+            <div class="card-icon" aria-hidden="true">
+              <span class="icon-box" ></span>
+            </div>
+            <h3>Bulk &amp; Export Supply</h3>
+            <p>
+              Reliable import and export solutions for international buyers and B2B partners.
+              We support orders of different sizes and market needs.
+            </p>
+            <ul class="card-list">
+              <li>Wholesale and B2B orders</li>
+              <li>Import/export coordination</li>
+              <li>Worldwide customer support</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="audience-strip">
+          <p class="audience-label">Serving:</p>
+          <ul class="audience-list">
+            <li>Retail Shoppers</li>
+            <li>Wholesale Buyers</li>
+            <li>B2B Partners</li>
+            <li>Export Customers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE US SECTION ==================== -->
+    <section class="section section-soft" id="why-choose-us">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Why Choose Us</p>
+          <h2>A Partner You Can Trust</h2>
+          <p class="section-intro">
+            At VPNexues, we focus on quality, transparency, and long-term relationships.
+            Our goal is to make organic produce sourcing simple and dependable.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature">
+            <div class="feature-number">01</div>
+            <h3>Quality First</h3>
+            <p>
+              We prioritize fresh, organic produce and careful handling so customers
+              receive products they can trust.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">02</div>
+            <h3>Reliable Sourcing</h3>
+            <p>
+              We work with trusted growers and supply partners to support consistent
+              availability for local and international markets.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">03</div>
+            <h3>Global Reach</h3>
+            <p>
+              From local retail needs to export shipments, we help connect organic
+              produce with customers around the world.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">04</div>
+            <h3>Customer-Focused Service</h3>
+            <p>
+              We listen to your requirements and offer flexible solutions for retail,
+              wholesale, and B2B buyers.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== B2B INQUIRY SECTION ==================== -->
+    <section class="section" id="inquiry">
+      <div class="container inquiry-layout">
+        <div class="inquiry-copy">
+          <p class="eyebrow">B2B Inquiry</p>
+          <h2>Let's Grow Your Supply Chain</h2>
+          <p class="section-intro">
+            Looking for a reliable organic produce partner? Send us your inquiry and
+            our team will get back to you with the right solution for your business.
+          </p>
+
+          <!-- Character card directly under intro; sticky inside left column on desktop -->
+          <div class="character-card" aria-hidden="true">
+            <svg class="farmer-character" id="farmerCharacter" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Friendly farmer character">
+              <circle cx="130" cy="140" r="98" fill="#F3F8EF" stroke="#DCE8D7" stroke-width="2"/>
+              <g class="character-hat">
+                <ellipse cx="130" cy="78" rx="84" ry="18" fill="#5F8F5B"/>
+                <path d="M78 78 C78 40 102 22 130 22 C158 22 182 40 182 78 Z" fill="#6FA35D"/>
+                <path d="M86 74 C96 66 112 62 130 62 C148 62 164 66 174 74" fill="none" stroke="#8FC07E" stroke-width="3" stroke-linecap="round"/>
+                <path d="M164 52 C176 42 194 44 198 56 C188 64 174 64 164 52 Z" fill="#8FC07E"/>
+                <path d="M168 52 C180 48 190 50 194 56" stroke="#6FA35D" stroke-width="1.5" fill="none"/>
+              </g>
+              <circle cx="130" cy="138" r="58" fill="#F6DCC8" stroke="#E8CBB5" stroke-width="2"/>
+              <ellipse cx="70" cy="140" rx="8" ry="10" fill="#F0D2BC"/>
+              <ellipse cx="190" cy="140" rx="8" ry="10" fill="#F0D2BC"/>
+              <g class="character-eyebrows">
+                <path class="eyebrow eyebrow-left" d="M100 118 C108 112 118 112 126 118" fill="none" stroke="#7A5A3A" stroke-width="3" stroke-linecap="round"/>
+                <path class="eyebrow eyebrow-right" d="M134 118 C142 112 152 112 160 118" fill="none" stroke="#7A5A3A" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="character-eyes">
+                <g class="eye eye-left">
+                  <ellipse cx="112" cy="136" rx="12" ry="14" fill="#FFFFFF"/>
+                  <circle class="pupil" id="pupilLeft" cx="112" cy="138" r="5.5" fill="#2F3A2F"/>
+                  <circle class="pupil-shine" id="pupilLeftShine" cx="114" cy="135" r="1.8" fill="#FFFFFF"/>
+                </g>
+                <g class="eye eye-right">
+                  <ellipse cx="148" cy="136" rx="12" ry="14" fill="#FFFFFF"/>
+                  <circle class="pupil" id="pupilRight" cx="148" cy="138" r="5.5" fill="#2F3A2F"/>
+                  <circle class="pupil-shine" id="pupilRightShine" cx="150" cy="135" r="1.8" fill="#FFFFFF"/>
+                </g>
+              </g>
+              <path d="M128 142 C126 150 126 154 130 156 C134 154 134 150 132 142" fill="none" stroke="#D2A98F" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="character-mouth" id="characterMouth" d="M112 168 C122 178 138 178 148 168" fill="none" stroke="#8A5A4A" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="96" cy="154" r="6" fill="#F2B8A8" opacity="0.55"/>
+              <circle cx="164" cy="154" r="6" fill="#F2B8A8" opacity="0.55"/>
+              <g class="success-badge" id="successBadge">
+                <circle cx="206" cy="196" r="26" fill="#5F8F5B"/>
+                <path d="M194 196 L203 205 L219 187" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <p class="character-caption" id="characterCaption">Hi! I'm here to help with your inquiry.</p>
+          </div>
+        </div>
+
+        <div class="inquiry-form-wrap">
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Your full name" required aria-describedby="error-fullName" autocomplete="name">
+                <p class="field-error" id="error-fullName" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label for="companyName">Company Name <span class="req">*</span></label>
+                <input type="text" id="companyName" name="companyName" placeholder="Your company name" required aria-describedby="error-companyName" autocomplete="organization">
+                <p class="field-error" id="error-companyName" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required aria-describedby="error-email" autocomplete="email">
+                <p class="field-error" id="error-email" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900" required aria-describedby="error-phone" autocomplete="tel">
+                <p class="field-error" id="error-phone" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="businessType">Business Type <span class="req">*</span></label>
+                <select id="businessType" name="businessType" required aria-describedby="error-businessType">
+                  <option value="">Select an option</option>
+                  <option value="retail">Retail</option>
+                  <option value="wholesale">Wholesale</option>
+                  <option value="b2b">B2B</option>
+                  <option value="export">Export</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="field-error" id="error-businessType" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label for="productInterest">Product Interest <span class="req">*</span></label>
+                <select id="productInterest" name="productInterest" required aria-describedby="error-productInterest">
+                  <option value="">Select an option</option>
+                  <option value="fruits">Organic Fruits</option>
+                  <option value="vegetables">Organic Vegetables</option>
+                  <option value="both">Fruits &amp; Vegetables</option>
+                  <option value="custom">Custom Requirement</option>
+                </select>
+                <p class="field-error" id="error-productInterest" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message <span class="req">*</span></label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell us about your requirements, quantity, and destination." required aria-describedby="error-message"></textarea>
+              <p class="field-error" id="error-message" aria-live="polite"></p>
+            </div>
+
+            <p class="form-note">
+              Demo form only: no backend is connected. Submitting will show a success state on this page.
+            </p>
+
+            <button type="submit" class="btn btn-primary btn-full submit-btn" id="submitBtn">
+              <span class="btn-text">Send Inquiry</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <!-- Thank-you message replaces the form on success -->
+          <div class="form-success-panel" id="formSuccess" aria-live="polite">
+            <div class="success-panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" fill="#EEF7F0" stroke="#BFD9C3" stroke-width="2"/>
+                <path d="M20 33 L28 41 L44 24" fill="none" stroke="#5F8F5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="form-success-title">Thank you!</p>
+            <p class="form-success-text" id="formSuccessText">Your inquiry has been received.</p>
+            <p class="form-success-subtext" id="formSuccessSubtext"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact details below the two-column section (no overlap possible) -->
+      <div class="container inquiry-contact-row">
+        <div class="contact-card">
+          <h3>Business Type</h3>
+          <p>Retail, Wholesale, B2B, and Export</p>
+        </div>
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p><a href="mailto:info@vpnexues.com">info@vpnexues.com</a> <span class="contact-muted">(placeholder)</span></p>
+        </div>
+        <div class="contact-card">
+          <h3>Phone</h3>
+          <p>+00 00000 00000 <span class="contact-muted">(placeholder)</span></p>
+        </div>
+        <div class="contact-card">
+          <h3>Location</h3>
+          <p>Your business address here <span class="contact-muted">(placeholder)</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-brand">
+        <p class="footer-logo">VPNexues</p>
+        <p class="footer-text">
+          Importing and exporting organic fruits and vegetables with care,
+          quality, and global reach.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#why-choose-us">Why Choose Us</a></li>
+          <li><a href="#inquiry">B2B Inquiry</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>Email: <a href="mailto:info@vpnexues.com">info@vpnexues.com</a></p>
+        <p>Phone: +00 00000 00000</p>
+        <p>Worldwide Import &amp; Export</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> VPNexues. All rights reserved.</p>
+      <p class="footer-small">Organic fruits and vegetables for retail, wholesale, and export.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
