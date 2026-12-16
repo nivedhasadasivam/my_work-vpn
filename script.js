@@ -16,9 +16,40 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezdepa';
 
 document.addEventListener('DOMContentLoaded', function () {
   setupMobileNav();
+  setupRevealAnimations();
   setupInquiryForm();
   setupFooterYear();
 });
+
+/* ===========================
+   SCROLL REVEAL (subtle fade/slide-in)
+   Adds .is-visible to .reveal elements when they scroll into view.
+   On pages without .reveal elements (index.html) this does nothing.
+   =========================== */
+function setupRevealAnimations() {
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // If the user prefers reduced motion (or the browser has no IntersectionObserver),
+  // show everything immediately with no animation.
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target); // animate once only
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  items.forEach(function (el) { observer.observe(el); });
+}
 
 /* ===========================
    1) MOBILE NAVIGATION
@@ -35,7 +66,9 @@ function setupMobileNav() {
     menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
   });
 
-  const navLinks = mainNav.querySelectorAll('a[href^="#"]');
+  // All links in the menu — on about.html they start with "index.html#",
+  // so match every anchor, not just those beginning with "#".
+  const navLinks = mainNav.querySelectorAll('a');
   navLinks.forEach(function (link) {
     link.addEventListener('click', function () {
       if (mainNav.classList.contains('is-open')) {

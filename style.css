@@ -1513,3 +1513,329 @@ h3 {
     padding: 1rem;
   }
 }
+
+
+/* ==========================================================
+   ABOUT PAGE (about.html)
+   ========================================================== */
+
+/* --- About hero --- */
+.about-hero {
+  text-align: center;
+}
+
+/* Center the "Get a Quote" button under the heading/tagline.
+   (Flex items ignore text-align, so center them on the row instead.
+   Scoped to .about-hero so index.html's hero button is unchanged.) */
+.about-hero .hero-actions {
+  justify-content: center;
+}
+
+.about-hero-content {
+  max-width: 760px;
+}
+
+.about-tagline {
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: var(--green-700, #3f7f4d);
+  margin-bottom: 0.5rem;
+}
+
+.about-tamil {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.about-hero-art {
+  margin-top: 1rem;
+}
+
+.about-hero-svg {
+  width: min(100%, 380px);
+  height: auto;
+}
+
+/* --- Story --- */
+.story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.story-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* --- Mission / Vision / Values --- */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.mission-card p {
+  color: var(--text-700, #4a5a4d);
+}
+
+.values-block {
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  background-color: var(--cream-light, #fffdf9);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.values-block h3 {
+  margin-bottom: 1rem;
+}
+
+.values-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.values-list li {
+  padding: 0.55rem 1.1rem;
+  background-color: var(--green-100, #eef6f0);
+  border: 1px solid #d8e6d4;
+  border-radius: 999px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--deep-green, #1f4d2b);
+}
+
+/* --- Services (air / road / sea / sourcing) --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  text-align: center;
+  padding: 1.25rem;
+  transition: transform var(--transition), box-shadow var(--transition),
+              border-color var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: #bfd2bf;
+}
+
+.service-art {
+  margin-bottom: 1rem;
+}
+
+.service-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.service-card h3 {
+  font-size: 1.02rem;
+  margin: 0;
+}
+
+/* --- Leadership --- */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  justify-content: center;
+  gap: 2rem;
+}
+
+.leader-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.leader-avatar {
+  margin-bottom: 1rem;
+}
+
+.leader-avatar svg {
+  display: block;
+  margin-inline: auto;
+}
+
+.leader-role {
+  color: var(--leaf-green-dark, #3f7a4a);
+  font-weight: 600;
+  font-size: 0.93rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+/* --- Offices (animated cards) --- */
+.offices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.office-card {
+  transition: transform var(--transition), box-shadow var(--transition),
+              border-color var(--transition);
+}
+
+.office-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: #bfd2bf;
+}
+
+.office-card h3 {
+  color: var(--deep-green, #1f4d2b);
+}
+
+.office-card p {
+  color: var(--text-muted, #5a675d);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+/* --- CTA panel --- */
+.cta-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.25rem 2.5rem;
+  background-color: var(--cream-light, #fffdf9);
+  border: 1px solid var(--border-color);
+  border-left: 6px solid var(--soft-orange, #e89b5a);
+  border-radius: var(--radius);
+}
+
+.cta-copy .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.cta-copy h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+/* --- Active nav link (about page) --- */
+.nav-link-active {
+  color: var(--deep-green, #1f4d2b);
+  font-weight: 700;
+  border-bottom-color: var(--soft-orange, #e89b5a);
+}
+
+/* ==========================================================
+   SCROLL REVEAL ANIMATIONS (subtle, JS adds .is-visible)
+   ========================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   MEDIUM SCREENS: keep the 6-item menu on one line
+   ========================================================== */
+@media (max-width: 1180px) and (min-width: 721px) {
+  .nav-list {
+    gap: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 940px) and (min-width: 721px) {
+  .nav-list {
+    gap: 0.7rem;
+  }
+
+  .nav-link {
+    font-size: 0.82rem;
+  }
+
+  .nav-link-button {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+  }
+}
+
+/* --- About page responsive --- */
+@media (max-width: 980px) {
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .services-grid,
+  .offices-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .leadership-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .cta-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem 1.5rem;
+  }
+
+  .cta-panel .btn {
+    width: 100%;
+  }
+}
+
+/* --- Reduced motion: no scroll animation --- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
