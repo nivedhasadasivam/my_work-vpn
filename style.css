@@ -872,8 +872,24 @@ h3 {
 .inquiry-contact-row {
   margin-top: 2rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  align-items: start; /* compact boxes, only as tall as content */
+}
+
+.inquiry-offices {
+  margin-top: 1rem;
+}
+
+/* Offices: responsive grid inside a full-width card */
+.office-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.contact-list.office-grid {
+  gap: 0.75rem 1.5rem; /* ensure gap wins over .contact-list (same specificity, later rule) */
 }
 
 .contact-card {
@@ -881,6 +897,7 @@ h3 {
   border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 1rem 1rem;
+  min-width: 0;
 }
 
 .contact-card h3 {
@@ -888,13 +905,14 @@ h3 {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--deep-green);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
 .contact-card p {
   color: var(--text-muted);
   font-size: 0.94rem;
   line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 .contact-card a {
@@ -903,9 +921,44 @@ h3 {
   text-underline-offset: 3px;
 }
 
-.contact-muted {
-  color: #7a867c;
-  font-size: 0.88em;
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.contact-list li {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.contact-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--deep-green);
+  margin-right: 0.35rem;
+}
+
+.coming-soon-tag {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #8a5a1f;
+  background-color: #f8ead8;
+  border: 1px solid #ecd7b8;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.footer-label {
+  color: #dceade;
+  font-weight: 600;
 }
 
 .inquiry-form-wrap {
@@ -1308,6 +1361,10 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .office-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .footer-layout {
     grid-template-columns: 1fr 1fr;
   }
@@ -1327,6 +1384,10 @@ h3 {
 
 @media (max-width: 767px) {
   .inquiry-contact-row {
+    grid-template-columns: 1fr;
+  }
+
+  .office-grid {
     grid-template-columns: 1fr;
   }
 }
