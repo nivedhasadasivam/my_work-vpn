@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Farm fresh organic vegetables, fruits and groceries from VPNexues — price on request for retail, wholesale and export.">
+  <title>Farm Fresh Products | VPNexues</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="index.html#home" aria-label="VPNexues home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-name">VPNexues</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation menu">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#home">Home</a></li>
+          <li><a class="nav-link" href="index.html#products">Products</a></li>
+          <li><a class="nav-link" href="index.html#why-choose-us">Why Choose Us</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link nav-link-active" href="shop.html" aria-current="page">Shop</a></li>
+          <li><a class="nav-link" href="index.html#inquiry">B2B Inquiry</a></li>
+          <li><a class="nav-link nav-link-button" href="index.html#inquiry">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero about-hero shop-hero" id="shop-top">
+      <div class="container about-hero-content">
+        <p class="eyebrow hero-animate" style="--delay: 0s;">Our Shop</p>
+        <h1 class="hero-animate" style="--delay: 0.12s;">Farm Fresh Products</h1>
+        <p class="about-tagline hero-animate" style="--delay: 0.24s;">
+          Organic vegetables, fruits and groceries — fresh from the farm.
+        </p>
+        <p class="section-intro hero-animate" style="--delay: 0.36s;">
+          Browse the catalogue, add what you need to your cart and check out
+          when you're ready. Our team replies with availability and pricing.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SHOP ==================== -->
+    <section class="section" id="catalogue">
+      <div class="container">
+
+        <!-- Search box + category filters -->
+        <div class="shop-toolbar reveal">
+          <div class="shop-search">
+            <label class="visually-hidden" for="shopSearch">Search products</label>
+            <svg class="shop-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="shopSearch" placeholder="Search products..." autocomplete="off">
+          </div>
+
+          <ul class="filter-list" id="filterList">
+            <li><button type="button" class="filter-btn is-active" data-filter="All" aria-pressed="true">All</button></li>
+            <li><button type="button" class="filter-btn" data-filter="Vegetables" aria-pressed="false">Vegetables</button></li>
+            <li><button type="button" class="filter-btn" data-filter="Fruits" aria-pressed="false">Fruits</button></li>
+            <li><button type="button" class="filter-btn" data-filter="Groceries" aria-pressed="false">Groceries</button></li>
+          </ul>
+        </div>
+
+        <!-- Products + cart -->
+        <div class="shop-layout">
+          <div class="shop-products">
+            <p class="shop-results" id="shopResults" aria-live="polite"></p>
+
+            <div class="shop-grid" id="productGrid">
+              <!-- Cards are rendered by shop.js from products.js -->
+            </div>
+
+            <p class="shop-empty" id="shopEmpty" hidden>
+              No products match your search. Try a different word or category.
+            </p>
+
+            <div class="load-more-wrap" id="loadMoreWrap" hidden>
+              <button type="button" class="btn btn-primary" id="loadMoreBtn">Load more</button>
+            </div>
+          </div>
+
+          <aside class="enquiry-panel reveal" aria-label="Your cart">
+            <div class="enquiry-head">
+              <h2>Your Cart</h2>
+              <span class="enquiry-count" id="enquiryCount">0</span>
+            </div>
+
+            <p class="enquiry-empty" id="enquiryEmpty">
+              Your cart is empty. Add products to get started.
+            </p>
+
+            <ul class="enquiry-list" id="enquiryList"></ul>
+
+            <div class="enquiry-actions">
+              <button type="button" class="btn btn-primary btn-full" id="sendEnquiryBtn" disabled>
+                Checkout
+              </button>
+              <button type="button" class="btn-link" id="clearEnquiryBtn" hidden>Clear cart</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-brand">
+        <p class="footer-logo">VPNexues</p>
+        <p class="footer-text">
+          Importing and exporting organic fruits and vegetables with care,
+          quality, and global reach.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="index.html#inquiry">B2B Inquiry</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>Email: <a href="mailto:support@vpnexues.com">support@vpnexues.com</a></p>
+        <p><span class="footer-label">Singapore:</span> <a href="tel:+6588040901">+65 8804 0901</a></p>
+        <p><span class="footer-label">Sri Lanka:</span> <a href="tel:+94742613735">+94 74 261 3735</a></p>
+        <p><span class="footer-label">India:</span> <a href="tel:+917810077636">+91 78100 77636</a></p>
+        <p>Worldwide Import &amp; Export</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> VPNexues. All rights reserved.</p>
+      <p class="footer-small">Organic fruits and vegetables for retail, wholesale, and export.</p>
+    </div>
+  </footer>
+
+  <!-- products.js must load first: it defines PRODUCTS for shop.js -->
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

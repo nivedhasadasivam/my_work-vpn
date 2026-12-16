@@ -121,6 +121,9 @@ function setupInquiryForm() {
     message: form.elements['message']
   };
 
+  // If the shop page sent a cart (checkout), drop it into the Message box.
+  fillPendingEnquiry(fields.message);
+
   // Demo note visibility is controlled by the DEMO_MODE constant at the top of this file.
   const demoNote = form.querySelector('.form-note');
   if (demoNote) {
@@ -421,6 +424,23 @@ function setupInquiryForm() {
 
   function showFormError(message) {
     if (formError) formError.textContent = message;
+  }
+
+  /* Reads the one-shot cart text written by shop.js ("Checkout"),
+     puts it in the Message box, then deletes it so later edits survive. */
+  function fillPendingEnquiry(messageField) {
+    if (!messageField) return;
+    let pending = null;
+    try {
+      pending = window.localStorage.getItem('vpnexues_pending');
+      if (pending) window.localStorage.removeItem('vpnexues_pending');
+    } catch (err) {
+      return; /* storage blocked — nothing to do */
+    }
+    if (!pending) return;
+
+    const existing = (messageField.value || '').trim();
+    messageField.value = existing ? existing + '\n\n' + pending : pending;
   }
 
   function clearFormError() {
