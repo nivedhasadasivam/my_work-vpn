@@ -1054,6 +1054,18 @@ h3 {
   color: var(--error);
 }
 
+/* Form-level error (shown when the Formspree request fails) */
+.form-error {
+  margin-top: 0.9rem;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--error);
+}
+
+.form-error:empty {
+  display: none;
+}
+
 /* Character + animated inquiry form */
 .character-card {
   margin: 1.75rem 0 0;

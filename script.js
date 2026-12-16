@@ -11,6 +11,9 @@
 
 const DEMO_MODE = false;
 
+// Paste your Formspree form address here, e.g. https://formspree.io/f/xxxxxxxx
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezdepa';
+
 document.addEventListener('DOMContentLoaded', function () {
   setupMobileNav();
   setupInquiryForm();
@@ -72,6 +75,7 @@ function setupInquiryForm() {
   const submitBtn = document.getElementById('submitBtn');
   const successPanel = document.getElementById('formSuccess');
   const successText = document.getElementById('formSuccessText');
+  const formError = document.getElementById('formError');
 
   // Existing form fields (kept as requested)
   const fields = {
@@ -120,6 +124,7 @@ function setupInquiryForm() {
 
     field.addEventListener('input', function () {
       clearFieldError(field);
+      clearFormError();
       moveEyesTowardElement(field);
       handleLiveReactions();
     });
@@ -151,11 +156,12 @@ function setupInquiryForm() {
     if (activeField) moveEyesTowardElement(activeField);
   }, { passive: true });
 
-  // Submit handling (demo only, no backend).
-  form.addEventListener('submit', function (event) {
+  // Submit handling: sends the form to Formspree with fetch (no page reload).
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (isSubmitting) return;
 
+    // 1) Validate first — same rules and character reactions as before.
     const errors = validateAll();
     if (errors.length > 0) {
       setCharacterMood('worried');
@@ -168,29 +174,63 @@ function setupInquiryForm() {
       return;
     }
 
-    // Loading state
+    // 2) Sending state: disable the button and show "Sending...".
     isSubmitting = true;
     submitBtn.classList.add('is-loading');
     submitBtn.disabled = true;
+    const btnLabel = submitBtn.querySelector('.btn-text');
+    const originalLabel = btnLabel ? btnLabel.textContent : 'Send Inquiry';
+    if (btnLabel) btnLabel.textContent = 'Sending...';
+    clearFormError();
     setCharacterMood('neutral');
     updateCaption('Sending your inquiry...');
 
+    // 3) Collect the field values (keys match each field's name attribute).
+    const data = {};
+    Object.keys(fields).forEach(function (key) {
+      data[key] = fields[key].value;
+    });
     const fullName = (fields.fullName.value || '').trim();
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const delay = prefersReduced ? 200 : 900;
 
-    window.setTimeout(function () {
+    try {
+      // 4) Send the data to Formspree as JSON.
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      // Formspree replies with JSON; treat an explicit ok:false as a failure too.
+      const result = await response.json().catch(function () { return null; });
+
+      if (!response.ok || (result && result.ok === false)) {
+        throw new Error('Formspree request failed');
+      }
+
+      // 5) Success only now: jump + green check + thank-you replaces the form.
       isSubmitting = false;
       submitBtn.classList.remove('is-loading');
-      submitBtn.disabled = false;
-
-      // Success: character jumps + check appears + thank-you replaces form.
+      form.reset();
+      clearAllErrors();
       resetEyes();
       triggerSuccessAnimation();
       setCharacterMood('happy');
       showSuccess(fullName);
       updateCaption('Thank you! Our team will contact you within 24 hours.');
-    }, delay);
+    } catch (error) {
+      // 6) Failure: worried character, keep the user's text, ask to email us.
+      console.error(error);
+      isSubmitting = false;
+      submitBtn.classList.remove('is-loading');
+      submitBtn.disabled = false;
+      if (btnLabel) btnLabel.textContent = originalLabel;
+      setCharacterMood('worried');
+      updateCaption('Sorry, something went wrong while sending.');
+      showFormError("We couldn't send your inquiry right now. Your details are still here — please email support@vpnexues.com and we'll help you.");
+    }
   });
 
   /* ---------- Validation ---------- */
@@ -268,6 +308,12 @@ function setupInquiryForm() {
     if (errorEl) errorEl.textContent = '';
   }
 
+  function clearAllErrors() {
+    Object.keys(fields).forEach(function (key) {
+      clearFieldError(fields[key]);
+    });
+  }
+
   function hasVisibleErrors() {
     return Object.keys(fields).some(function (key) {
       const errorEl = document.getElementById('error-' + fields[key].id);
@@ -338,6 +384,14 @@ function setupInquiryForm() {
     successText.innerHTML = 'Thank you, <strong>' + safeName + '</strong>! Your inquiry has been received.';
     form.classList.add('is-hidden');
     successPanel.classList.add('is-visible');
+  }
+
+  function showFormError(message) {
+    if (formError) formError.textContent = message;
+  }
+
+  function clearFormError() {
+    if (formError) formError.textContent = '';
   }
 
   /* ---------- Eye tracking ---------- */
