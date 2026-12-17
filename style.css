@@ -2012,7 +2012,7 @@ h3 {
 
 .shop-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -2279,7 +2279,7 @@ h3 {
 /* --- Shop responsive --- */
 @media (max-width: 1180px) {
   .shop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -2312,7 +2312,8 @@ h3 {
   }
 
   .shop-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
   }
 }
 
@@ -2784,5 +2785,185 @@ h3 {
 
   .checkout-empty {
     padding: 2rem 1.1rem;
+  }
+}
+/* ------------------------------------------------------------
+   Shop: real product photo (replaces the SVG artwork when present)
+   ------------------------------------------------------------ */
+.shop-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.85rem;
+  background-color: #eef6ea;
+}
+
+/* ------------------------------------------------------------
+   Image credits page
+   ------------------------------------------------------------ */
+.credits-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.credits-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #dfe8d8;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.96rem;
+}
+
+.credits-table th,
+.credits-table td {
+  padding: 0.85rem 0.9rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #e6ece2;
+}
+
+.credits-table th {
+  background: #f3f8f1;
+  color: #23402a;
+  font-weight: 700;
+}
+
+.credits-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.credits-thumb {
+  display: block;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eef6ea;
+}
+
+.credits-missing {
+  margin-top: 2rem;
+  padding: 1.25rem 1.25rem 1rem;
+  background: #fbfdf9;
+  border: 1px solid #dfe8d8;
+  border-radius: 12px;
+}
+
+.credits-missing h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: #23402a;
+}
+
+.credits-missing-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.credits-missing-list li {
+  margin: 0.45rem 0;
+}
+
+/* ------------------------------------------------------------
+   Image preview page (review tool - not linked in nav)
+   ------------------------------------------------------------ */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.preview-card {
+  background: #fff;
+  border: 1px solid #dfe8d8;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.preview-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eef6ea;
+}
+
+.preview-art {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f8f1;
+  padding: 1rem;
+}
+
+.preview-art .shop-card-art {
+  margin: 0;
+  width: 100%;
+  max-width: 220px;
+}
+
+.preview-meta {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.preview-name {
+  margin: 0;
+  font-size: 1rem;
+  color: #1f2d1f;
+}
+
+.preview-unit {
+  margin: 0.25rem 0 0;
+  color: #5a6658;
+  font-size: 0.92rem;
+}
+
+.preview-status {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.preview-status.ok {
+  color: #2f6b3a;
+  background: #eaf4e7;
+}
+
+.preview-status.miss {
+  color: #7a5a1a;
+  background: #fbf3df;
+}
+
+.preview-source {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  color: #667366;
+  word-break: break-word;
+}
+
+.preview-source a {
+  color: #3f7a4a;
+}
+
+@media (max-width: 640px) {
+  .credits-table th,
+  .credits-table td {
+    padding: 0.7rem 0.65rem;
+    font-size: 0.9rem;
+  }
+  .credits-thumb {
+    width: 72px;
+    height: 54px;
   }
 }

@@ -121,8 +121,15 @@
         : '<button type="button" class="btn btn-primary btn-small add-btn" data-id="' + p.id + '" disabled>Out of stock</button>' +
           '<span class="stock-badge out">Out of stock</span>';
 
+      var art = p.image
+        ? '<img class="shop-card-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + ' photo"' +
+            ' width="600" height="450" loading="lazy" decoding="async">'
+        : '<img class="shop-card-img no-image" src="images/products/no-image.svg"' +
+            ' alt="No image available for ' + esc(p.name) + '"' +
+            ' width="600" height="450" loading="lazy" decoding="async">';
+
       card.innerHTML =
-        '<div class="shop-card-art" aria-hidden="true">' + categoryArt(p.category) + '</div>' +
+        art +
         '<span class="shop-category">' + esc(p.category) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="shop-unit">Unit: ' + esc(p.unit) + '</p>' +

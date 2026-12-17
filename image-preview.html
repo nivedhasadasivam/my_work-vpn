@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review page: each VPNexues product beside its photo.">
+  <title>Image Preview | VPNexues</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="index.html#home" aria-label="VPNexues home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-name">VPNexues</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation menu">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#home">Home</a></li>
+          <li><a class="nav-link" href="index.html#products">Products</a></li>
+          <li><a class="nav-link" href="index.html#why-choose-us">Why Choose Us</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link" href="shop.html">Shop</a></li>
+          <li><a class="nav-link" href="index.html#inquiry">B2B Inquiry</a></li>
+          <li><a class="nav-link nav-link-button" href="index.html#inquiry">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero about-hero">
+      <div class="container about-hero-content">
+        <p class="eyebrow hero-animate" style="--delay: 0s;">Review</p>
+        <h1 class="hero-animate" style="--delay: 0.12s;">Product photo preview</h1>
+        <p class="about-tagline hero-animate" style="--delay: 0.24s;">
+          Each product name beside the photo that will appear on the shop card.
+          Products with no suitable free photo use a standard black-and-white “No image” placeholder.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">All products</p>
+          <h2>Photo check</h2>
+          <p class="section-intro" id="previewSummary">Loading products&hellip;</p>
+        </div>
+
+        <div class="preview-grid" id="previewGrid" aria-live="polite"></div>
+
+        <div class="credits-missing" id="previewMissing" hidden>
+          <h2>No photo found</h2>
+          <p class="section-intro">These products still use the original artwork because no suitable freely-licensed raw-product photo was found.</p>
+          <ul class="credits-missing-list" id="previewMissingList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-brand">
+        <p class="footer-logo">VPNexues</p>
+        <p class="footer-text">
+          Importing and exporting organic fruits and vegetables with care,
+          quality, and global reach.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="index.html#inquiry">B2B Inquiry</a></li>
+          <li><a href="image-credits.html">Image Credits</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>Email: <a href="mailto:support@vpnexues.com">support@vpnexues.com</a></p>
+        <p><span class="footer-label">Singapore:</span> <a href="tel:+6588040901">+65 8804 0901</a></p>
+        <p><span class="footer-label">Sri Lanka:</span> <a href="tel:+94742613735">+94 74 261 3735</a></p>
+        <p><span class="footer-label">India:</span> <a href="tel:+917810077636">+91 78100 77636</a></p>
+        <p>Worldwide Import &amp; Export</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> VPNexues. All rights reserved.</p>
+      <p class="footer-small">Organic fruits and vegetables for retail, wholesale, and export.</p>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      function esc(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function artFor(name) {
+        /* Standard fallback when no suitable product photo is available. */
+        return '<img class="preview-photo no-image" src="images/products/no-image.svg"' +
+          ' alt="No image available for ' + esc(name) + '"' +
+          ' width="600" height="450" loading="lazy" decoding="async">';
+      }
+
+      var grid = document.getElementById('previewGrid');
+      var summary = document.getElementById('previewSummary');
+      var missingWrap = document.getElementById('previewMissing');
+      var missingList = document.getElementById('previewMissingList');
+      if (!grid || typeof PRODUCTS === 'undefined') return;
+
+      var missing = [];
+      grid.innerHTML = PRODUCTS.map(function (p) {
+        var hasPhoto = !!p.image;
+        if (!hasPhoto) missing.push(p);
+        var visual = hasPhoto
+          ? '<img class="preview-photo" src="' + esc(p.image) + '" alt="' + esc(p.name) + ' photo" width="600" height="450" loading="lazy" decoding="async">'
+          : artFor(p.name);
+        var status = hasPhoto
+          ? '<span class="preview-status ok">Photo</span>'
+          : '<span class="preview-status miss">No suitable photo - standard no-image shown</span>';
+        var source = hasPhoto
+          ? '<p class="preview-source">File: <code>' + esc(p.image) + '</code></p>'
+          : '';
+        return '<article class="preview-card">' +
+          visual +
+          '<div class="preview-meta">' +
+            '<p class="preview-name"><strong>' + esc(p.name) + '</strong></p>' +
+            '<p class="preview-unit">' + esc(p.unit) + ' &middot; ' + esc(p.category) + '</p>' +
+            status +
+            source +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      summary.textContent = (PRODUCTS.length - missing.length) + ' of ' + PRODUCTS.length +
+        ' products have a real photo. ' + missing.length + ' use the standard no-image placeholder.';
+
+      if (missing.length) {
+        missingWrap.hidden = false;
+        missingList.innerHTML = missing.map(function (p) {
+          return '<li><strong>' + esc(p.name) + '</strong> (' + esc(p.unit) + ', ' + esc(p.category) + ')</li>';
+        }).join('');
+      }
+    }());
+  </script>
+</body>
+</html>
