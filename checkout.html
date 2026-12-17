@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout — review your cart, enter delivery details and place your order with VPNexues.">
+  <title>Checkout | VPNexues</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="index.html#home" aria-label="VPNexues home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-name">VPNexues</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation menu">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#home">Home</a></li>
+          <li><a class="nav-link" href="index.html#products">Products</a></li>
+          <li><a class="nav-link" href="index.html#why-choose-us">Why Choose Us</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link nav-link-active" href="shop.html">Shop</a></li>
+          <li><a class="nav-link" href="index.html#inquiry">B2B Inquiry</a></li>
+          <li><a class="nav-link nav-link-button" href="index.html#inquiry">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero about-hero">
+      <div class="container about-hero-content">
+        <p class="eyebrow hero-animate" style="--delay: 0s;">Checkout</p>
+        <h1 class="hero-animate" style="--delay: 0.12s;">Complete Your Order</h1>
+        <p class="about-tagline hero-animate" style="--delay: 0.24s;">
+          Review your cart, tell us where to deliver, then place your order.
+        </p>
+        <p class="hero-animate" style="--delay: 0.36s;">
+          <a class="btn-link" href="shop.html">&larr; Back to shop</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== CHECKOUT ==================== -->
+    <section class="section" id="checkout">
+      <div class="container">
+
+        <!-- Step progress -->
+        <ol class="checkout-steps" id="checkoutSteps" aria-label="Checkout progress">
+          <li class="step-item is-active" data-step="1" aria-current="step">
+            <span class="step-num" aria-hidden="true">1</span><span class="step-label">Delivery</span>
+          </li>
+          <li class="step-item" data-step="2">
+            <span class="step-num" aria-hidden="true">2</span><span class="step-label">Payment</span>
+          </li>
+          <li class="step-item" data-step="3">
+            <span class="step-num" aria-hidden="true">3</span><span class="step-label">Review</span>
+          </li>
+        </ol>
+
+        <div class="checkout-layout" id="checkoutLayout">
+          <!-- ---------- Left column: steps ---------- -->
+          <div class="checkout-main">
+
+            <!-- Empty cart state (shown by checkout.js when the cart is empty/corrupt) -->
+            <div class="checkout-empty" id="checkoutEmpty" hidden>
+              <h2>Your cart is empty</h2>
+              <p>Add products to your cart on the shop page, then come back here to check out.</p>
+              <a class="btn btn-primary" href="shop.html">Go to shop</a>
+            </div>
+
+            <form id="checkoutForm" novalidate>
+
+              <!-- ===== STEP 1: DELIVERY ===== -->
+              <section class="step-panel" id="step1" data-step="1">
+                <h2 class="step-title" id="step1Heading" tabindex="-1">Delivery details</h2>
+                <p class="step-lead">Where should we send your order? All fields are required.</p>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="Jane Perera" required>
+                    <p class="field-error" id="error-fullName"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="jane@company.com" required>
+                    <p class="field-error" id="error-email"></p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+65 8804 0901" required>
+                    <p class="field-error" id="error-phone"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="country">Country <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="country" name="country" autocomplete="country-name" placeholder="Singapore" required>
+                    <p class="field-error" id="error-country"></p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="address">Address <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="address" name="address" autocomplete="street-address" placeholder="12 Farm Road, Unit 4" required>
+                  <p class="field-error" id="error-address"></p>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="city">City <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="Singapore" required>
+                    <p class="field-error" id="error-city"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="postalCode">Postal code <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="postalCode" name="postalCode" autocomplete="postal-code" placeholder="238823" required>
+                    <p class="field-error" id="error-postalCode"></p>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-primary" id="toPaymentBtn">Continue to payment</button>
+                </div>
+              </section>
+
+              <!-- ===== STEP 2: PAYMENT ===== -->
+              <fieldset class="step-panel" id="step2" data-step="2" hidden>
+                <legend class="step-title" id="step2Heading" tabindex="-1">Payment method</legend>
+                <p class="step-lead">
+                  Choose how you would like to pay. No card details are collected on this site.
+                </p>
+
+                <div class="payment-options">
+                  <label class="payment-option" for="payCod">
+                    <input type="radio" id="payCod" name="paymentMethod" value="Cash on Delivery">
+                    <span class="payment-option-body">
+                      <span class="payment-option-title">Cash on Delivery</span>
+                      <span class="payment-option-text">Pay in cash when your order arrives.</span>
+                    </span>
+                  </label>
+
+                  <label class="payment-option" for="payBank">
+                    <input type="radio" id="payBank" name="paymentMethod" value="Bank Transfer">
+                    <span class="payment-option-body">
+                      <span class="payment-option-title">Bank Transfer</span>
+                      <span class="payment-option-text">We share our bank details after confirming your order.</span>
+                    </span>
+                  </label>
+                </div>
+
+                <p class="field-error" id="paymentError" role="alert"></p>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary" id="backToDeliveryBtn">Back</button>
+                  <button type="button" class="btn btn-primary" id="toReviewBtn">Review order</button>
+                </div>
+              </fieldset>
+
+              <!-- ===== STEP 3: REVIEW ===== -->
+              <section class="step-panel" id="step3" data-step="3" hidden>
+                <h2 class="step-title" id="step3Heading" tabindex="-1">Review your order</h2>
+                <p class="step-lead">Check everything below, then place your order.</p>
+
+                <div class="review-block">
+                  <div class="review-head">
+                    <h3>Delivery details</h3>
+                    <button type="button" class="btn-link" data-goto="1">Edit</button>
+                  </div>
+                  <dl class="review-details" id="reviewDelivery"></dl>
+                </div>
+
+                <div class="review-block">
+                  <div class="review-head">
+                    <h3>Payment method</h3>
+                    <button type="button" class="btn-link" data-goto="2">Edit</button>
+                  </div>
+                  <p class="review-payment" id="reviewPayment"></p>
+                </div>
+
+                <div class="review-block">
+                  <div class="review-head">
+                    <h3>Items</h3>
+                    <a class="btn-link" href="shop.html">Edit cart</a>
+                  </div>
+                  <ul class="summary-list" id="reviewItems"></ul>
+
+                  <div class="summary-totals">
+                    <div class="summary-row">
+                      <span>Subtotal</span>
+                      <strong id="reviewSubtotal"></strong>
+                    </div>
+                    <div class="summary-row summary-total">
+                      <span>Total</span>
+                      <strong id="reviewTotal"></strong>
+                    </div>
+                  </div>
+                  <p class="summary-note" id="reviewNote"></p>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary" id="backToPaymentBtn">Back</button>
+                  <button type="submit" class="btn btn-primary submit-btn" id="placeOrderBtn">
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                    <span class="btn-text">Place Order</span>
+                  </button>
+                </div>
+
+                <p class="form-error" id="checkoutError" role="alert"></p>
+              </section>
+
+            </form>
+          </div>
+
+          <!-- ---------- Right column: order summary ---------- -->
+          <aside class="enquiry-panel checkout-summary reveal" aria-label="Order summary">
+            <div class="enquiry-head">
+              <h2>Order summary</h2>
+              <span class="enquiry-count" id="summaryCount">0</span>
+            </div>
+
+            <ul class="summary-list" id="summaryList"></ul>
+
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal"></strong>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Total</span>
+                <strong id="summaryTotal"></strong>
+              </div>
+            </div>
+
+            <p class="summary-note" id="summaryNote"></p>
+
+            <div class="enquiry-actions">
+              <a class="btn-link" href="shop.html">Continue shopping</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- ---------- Success confirmation (replaces the layout) ---------- -->
+        <div class="form-success-panel checkout-success" id="checkoutSuccess" tabindex="-1" role="status">
+          <svg class="success-panel-icon" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#eef6ea" stroke="#cfe3d2" stroke-width="2"/>
+            <path d="M19 33 L28 42 L46 24" fill="none" stroke="#3f7a4a" stroke-width="5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="form-success-title">Order received</p>
+          <p class="form-success-text" id="successText">Thank you! Your order has been sent to our team.</p>
+          <p class="order-ref">Order reference: <strong id="successOrderRef"></strong></p>
+          <p class="form-success-subtext">
+            We will contact you to confirm availability, pricing and delivery.
+            Keep your order reference for your records.
+          </p>
+          <a class="btn btn-primary" href="shop.html">Continue shopping</a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-brand">
+        <p class="footer-logo">VPNexues</p>
+        <p class="footer-text">
+          Importing and exporting organic fruits and vegetables with care,
+          quality, and global reach.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="index.html#inquiry">B2B Inquiry</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>Email: <a href="mailto:support@vpnexues.com">support@vpnexues.com</a></p>
+        <p><span class="footer-label">Singapore:</span> <a href="tel:+6588040901">+65 8804 0901</a></p>
+        <p><span class="footer-label">Sri Lanka:</span> <a href="tel:+94742613735">+94 74 261 3735</a></p>
+        <p><span class="footer-label">India:</span> <a href="tel:+917810077636">+91 78100 77636</a></p>
+        <p>Worldwide Import &amp; Export</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> VPNexues. All rights reserved.</p>
+      <p class="footer-small">Organic fruits and vegetables for retail, wholesale, and export.</p>
+    </div>
+  </footer>
+
+  <!-- products.js defines PRODUCTS; script.js defines FORMSPREE_ENDPOINT + nav/footer -->
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

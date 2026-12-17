@@ -6,7 +6,8 @@
      - 24 products at a time with a "Load more" button
      - "Add to cart" with quantity change + remove
      - cart saved in localStorage (survives refresh)
-     - "Checkout" hands the items to index.html#inquiry
+     - "Checkout" opens checkout.html (the cart is read from
+       localStorage, so it survives refresh and page changes)
 
    The product data is only ever READ, never changed.
    ============================================================ */
@@ -16,10 +17,9 @@
 
   var PAGE_SIZE = 24;                    /* how many cards per click */
   var ENQUIRY_KEY = 'vpnexues_enquiry';  /* saved list (persists) */
-  var PENDING_KEY = 'vpnexues_pending';  /* one-shot handoff to index.html */
 
   /* Memory fallback if localStorage is blocked (e.g. private mode). */
-  var memory = { enquiry: [], pending: null };
+  var memory = { enquiry: [] };
 
   document.addEventListener('DOMContentLoaded', function () {
     if (typeof PRODUCTS === 'undefined') {
@@ -374,22 +374,8 @@
     if (sendBtn) {
       sendBtn.addEventListener('click', function () {
         if (!enquiry.length) return;
-
-        var lines = enquiry.map(function (it) {
-          var p = findProduct(it.id);
-          if (!p) return '';
-          return '- ' + p.name + ' (' + p.unit + ')' + (it.qty > 1 ? ' x ' + it.qty : '');
-        }).filter(Boolean);
-
-        var text = 'Order list:\n' + lines.join('\n');
-
-        /* Hand the cart over to index.html#inquiry (read once, then cleared). */
-        try {
-          window.localStorage.setItem(PENDING_KEY, text);
-        } catch (err) {
-          memory.pending = text;
-        }
-        window.location.href = 'index.html#inquiry';
+        /* The cart stays in localStorage; checkout.html reads it. */
+        window.location.href = 'checkout.html';
       });
     }
 
